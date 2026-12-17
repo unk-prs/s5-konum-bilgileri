@@ -30,14 +30,10 @@ console.log(ipAdresim);
 */
 
 async function getData() {
-  const veri = axios.get(`https://apis.code2work.co/ipgeoapi/${ipAdresim}`)
-    .then((response) => {
-      console.log(response.data);
-    })
-    .catch((error) => {
-      console.log(error);
-    });
-  return veri.response;
+  const response = await axios.get(
+      `https://apis.code2work.co/ipgeoapi/${ipAdresim}`
+    );
+  return response.data;
 }
 
 /*
@@ -73,9 +69,28 @@ function cardOlustur(ipBilgiObj) {
   const paraBirimi = document.createElement("p");
   const isp = document.createElement("p");
 
-  card.classList.add = "card";
+  card.classList.add("card");
   bayrak.src = `https://flaglog.com/codes/standardized-rectangle-120px/${ipBilgiObj.ülkeKodu}.png`;
-
+  cardInfo.classList.add("card-info");
+  ip.classList.add("ip");
+  ip.textContent = ipBilgiObj.sorgu;
+  ulke.classList.add("ulke");
+  ulke.textContent = `${ipBilgiObj.ülke} (${ipBilgiObj.ülkeKodu})`;
+  enlemBoylam.textContent = `Enlem: ${ipBilgiObj.enlem} - Boylam: ${ipBilgiObj.boylam}`;
+  sehir.textContent = `Şehir: ${ipBilgiObj.bölgeAdı}`;
+  saatDilimi.textContent = `Saat dilimi: ${ipBilgiObj.saatdilimi}`;
+  paraBirimi.textContent = `Para birimi: ${ipBilgiObj.parabirimi}`;
+  isp.textContent = `ISP: ${ipBilgiObj.isp}`;
+  cardInfo.appendChild(ip);
+  cardInfo.appendChild(ulke);
+  cardInfo.appendChild(enlemBoylam);
+  cardInfo.appendChild(sehir);
+  cardInfo.appendChild(saatDilimi);
+  cardInfo.appendChild(paraBirimi);
+  cardInfo.appendChild(isp);
+  card.appendChild(bayrak);
+  card.appendChild(cardInfo);
+  return card;
 }
 
 // Buradan sonrasını değiştirmeyin, burası yazdığınız kodu sayfaya uyguluyor.

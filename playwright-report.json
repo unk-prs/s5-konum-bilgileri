@@ -1,0 +1,16 @@
+{
+  "stats": {
+    "expected": 0,
+    "unexpected": 0,
+    "skipped": 0,
+    "flaky": 0,
+    "duration": 9674
+  },
+  "tests": [
+    {
+      "title": "div.card elementi var mı?",
+      "status": "interrupted",
+      "duration": 9675
+    }
+  ]
+}

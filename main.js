@@ -30,7 +30,14 @@ console.log(ipAdresim);
 */
 
 async function getData() {
-  /* kodlar buraya */
+  const veri = axios.get(`https://apis.code2work.co/ipgeoapi/${ipAdresim}`)
+    .then((response) => {
+      console.log(response.data);
+    })
+    .catch((error) => {
+      console.log(error);
+    });
+  return veri.response;
 }
 
 /*
@@ -54,8 +61,21 @@ async function getData() {
   </div>
 */
 
-function cardOlustur(/* kodlar buraya */) {
-  /* kodlar buraya */
+function cardOlustur(ipBilgiObj) {
+  const card = document.createElement("div");
+  const bayrak = document.createElement("img");
+  const cardInfo = document.createElement("div");
+  const ip = document.createElement("h3");
+  const ulke = document.createElement("p");
+  const enlemBoylam = document.createElement("p");
+  const sehir = document.createElement("p");
+  const saatDilimi = document.createElement("p");
+  const paraBirimi = document.createElement("p");
+  const isp = document.createElement("p");
+
+  card.classList.add = "card";
+  bayrak.src = `https://flaglog.com/codes/standardized-rectangle-120px/${ipBilgiObj.ülkeKodu}.png`;
+
 }
 
 // Buradan sonrasını değiştirmeyin, burası yazdığınız kodu sayfaya uyguluyor.

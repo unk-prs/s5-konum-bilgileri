@@ -68,9 +68,10 @@ function cardOlustur(ipBilgiObj) {
   const saatDilimi = document.createElement("p");
   const paraBirimi = document.createElement("p");
   const isp = document.createElement("p");
-
+  const ulkeBayrak = `https://flaglog.com/codes/standardized-rectangle-120px/${ipBilgiObj.ülkeKodu}.png`;
+  
   card.classList.add("card");
-  bayrak.src = `https://flaglog.com/codes/standardized-rectangle-120px/${ipBilgiObj.ülkeKodu}.png`;
+  bayrak.src = ulkeBayrak;
   cardInfo.classList.add("card-info");
   ip.classList.add("ip");
   ip.textContent = ipBilgiObj.sorgu;
